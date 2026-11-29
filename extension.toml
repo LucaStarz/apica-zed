@@ -1,0 +1,18 @@
+id = "apica"
+name = "Apica"
+version = "0.4.0"
+schema_version = 1
+description = "Syntax highlighting and language server support for Apica (.apc) via apic lsp."
+repository = "https://github.com/LucaStarz/apica-zed"
+authors = ["LucaStarz"]
+
+[grammars.apica]
+repository = "https://github.com/LucaStarz/apica-zed"
+# Commit of this repository that holds the grammar in `tree-sitter-apica/`.
+# Update it after every grammar change (see README.md).
+rev = "0000000000000000000000000000000000000000"
+path = "tree-sitter-apica"
+
+[language_servers.apica]
+name = "Apica Language Server"
+languages = ["Apica"]

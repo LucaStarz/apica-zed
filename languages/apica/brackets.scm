@@ -1,0 +1,7 @@
+("(" @open ")" @close)
+("[" @open "]" @close)
+("{" @open "}" @close)
+(type_arguments "<" @open ">" @close)
+(typeof_expression "<" @open ">" @close)
+(string "\"" @open "\"" @close)
+(raw_string "`" @open "`" @close)

@@ -1,0 +1,95 @@
+================================================================================
+Specs block with trailing comma
+================================================================================
+
+specs {
+    id: "com.example.hello",
+    logger: true,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specs_block
+    (spec_field
+      (identifier)
+      (string
+        (string_content)))
+    (spec_field
+      (identifier)
+      (true))))
+
+================================================================================
+Function with defaults, variadic parameter and return type
+================================================================================
+
+func greet(name: string!, times: int! = 1, rest<any>): list<int!>! {
+    return [times]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type
+          (type_identifier)
+          (non_null_marker)))
+      (parameter
+        (identifier)
+        (type
+          (type_identifier)
+          (non_null_marker))
+        (integer))
+      (variadic_parameter
+        (identifier)
+        (type
+          (type_identifier))))
+    (type
+      (type_identifier)
+      (type_arguments
+        (type
+          (type_identifier)
+          (non_null_marker)))
+      (non_null_marker))
+    (block
+      (return_statement
+        (list_literal
+          (identifier))))))
+
+================================================================================
+Entrypoints and globals
+================================================================================
+
+global var counter: int! = 0
+global const STEP = 3
+entry init { counter += STEP }
+entry quit {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (global_declaration
+    (variable_declaration
+      (identifier)
+      (type
+        (type_identifier)
+        (non_null_marker))
+      (integer)))
+  (global_declaration
+    (variable_declaration
+      (identifier)
+      (integer)))
+  (entry_declaration
+    (identifier)
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (identifier)))))
+  (entry_declaration
+    (identifier)
+    (block)))

@@ -1,0 +1,13 @@
+# Rust / Zed build output
+target
+extension.wasm
+# Grammar checkouts made by Zed when installing the dev extension
+grammars
+
+# Tree-sitter tooling (src/ is generated but must stay committed)
+tree-sitter-apica/node_modules
+tree-sitter-apica/package-lock.json
+tree-sitter-apica/build
+tree-sitter-apica/*.so
+tree-sitter-apica/*.dylib
+tree-sitter-apica/*.wasm

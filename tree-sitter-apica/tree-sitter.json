@@ -1,0 +1,20 @@
+{
+  "grammars": [
+    {
+      "name": "apica",
+      "camelcase": "Apica",
+      "scope": "source.apica",
+      "path": ".",
+      "file-types": ["apc"],
+      "highlights": "../languages/apica/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.4.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for the Apica language",
+    "links": {
+      "repository": "https://github.com/LucaStarz/apica-zed"
+    }
+  }
+}

@@ -1,0 +1,169 @@
+================================================================================
+Literals
+================================================================================
+
+x = [1, 0b1010, 0o17, 0xFF_FF, 1.5, 12e+3, 'a', '\x41', "a\tb", `raw\n`, true, null]
+d = ["a": 1, "b": 2,]
+e = [:]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (list_literal
+        (integer)
+        (integer)
+        (integer)
+        (integer)
+        (float)
+        (float)
+        (character)
+        (character)
+        (string
+          (string_content)
+          (escape_sequence)
+          (string_content))
+        (raw_string
+          (string_content))
+        (true)
+        (null))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (dict_literal
+        (dict_entry
+          (string
+            (string_content))
+          (integer))
+        (dict_entry
+          (string
+            (string_content))
+          (integer)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (dict_literal))))
+
+================================================================================
+Formatted strings
+================================================================================
+
+s = $"Hello {name}! {{literal}} {? n > 5 : "big" : "small"} <{$"[{name}]"}>"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (formatted_string
+        (string_content)
+        (interpolation
+          (identifier))
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (interpolation
+          (ternary_expression
+            (binary_expression
+              (identifier)
+              (integer))
+            (string
+              (string_content))
+            (string
+              (string_content))))
+        (string_content)
+        (interpolation
+          (formatted_string
+            (string_content)
+            (interpolation
+              (identifier))
+            (string_content)))
+        (string_content)))))
+
+================================================================================
+Operators, casts, typeof and references
+================================================================================
+
+y = -a * (b + c) << 2 & ~d | e ^ f && !g || h as float
+t = typeof<dict<string!, list<int!>>>
+(*ref)++
+increment(&value, by: 2)
+items?.first()[0].length()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (binary_expression
+                (binary_expression
+                  (unary_expression
+                    (identifier))
+                  (parenthesized_expression
+                    (binary_expression
+                      (identifier)
+                      (identifier))))
+                (integer))
+              (unary_expression
+                (identifier)))
+            (binary_expression
+              (identifier)
+              (identifier)))
+          (unary_expression
+            (identifier)))
+        (cast_expression
+          (identifier)
+          (type
+            (type_identifier))))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (typeof_expression
+        (type
+          (type_identifier)
+          (type_arguments
+            (type
+              (type_identifier)
+              (non_null_marker))
+            (type
+              (type_identifier)
+              (type_arguments
+                (type
+                  (type_identifier)
+                  (non_null_marker)))))))))
+  (expression_statement
+    (update_expression
+      (parenthesized_expression
+        (unary_expression
+          (identifier)))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (argument_list
+        (unary_expression
+          (identifier))
+        (named_argument
+          (identifier)
+          (integer)))))
+  (expression_statement
+    (call_expression
+      (member_expression
+        (index_expression
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (argument_list))
+          (integer))
+        (property_identifier))
+      (argument_list))))
