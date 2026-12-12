@@ -10,7 +10,7 @@ authors = ["LucaStarz"]
 repository = "https://github.com/LucaStarz/apica-zed"
 # Commit of this repository that holds the grammar in `tree-sitter-apica/`.
 # Update it after every grammar change (see README.md).
-rev = "9afc3a389c9bd5735dd0d87ab62f8007f9cc5380"
+rev = "4d8b5cb53675c9031ce67c6b0364ea3b63b5d0c2"
 path = "tree-sitter-apica"
 
 [language_servers.apica]
