@@ -167,3 +167,67 @@ items?.first()[0].length()
           (integer))
         (property_identifier))
       (argument_list))))
+
+================================================================================
+Lambdas
+================================================================================
+
+const square = lambda(x: int!): int! { return x * x }
+run(lambda() { APICA::LognInfo(APICA::PI) })
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (lambda_expression
+      (parameter_list
+        (parameter
+          (identifier)
+          (type
+            (type_identifier)
+            (non_null_marker))))
+      (type
+        (type_identifier)
+        (non_null_marker))
+      (block
+        (return_statement
+          (binary_expression
+            (identifier)
+            (identifier))))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (argument_list
+        (lambda_expression
+          (parameter_list)
+          (block
+            (expression_statement
+              (call_expression
+                (scoped_identifier
+                  (identifier)
+                  (identifier))
+                (argument_list
+                  (scoped_identifier
+                    (identifier)
+                    (identifier)))))))))))
+
+================================================================================
+Contextual words stay identifiers
+================================================================================
+
+var public = 1
+private = constructor + this
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (integer))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier)))))

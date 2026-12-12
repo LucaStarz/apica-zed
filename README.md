@@ -8,11 +8,15 @@ for Apica source files (`.apc`) and connects Zed to the language server shipped 
 
 - Syntax highlighting from a Tree-sitter grammar (comments, strings, raw and
   formatted strings with their `{…}` interpolations, escape sequences, characters,
-  numbers, keywords, builtin types, `APICA::` builtins, function and method calls,
-  parameters, constants, operators).
+  numbers, keywords, builtin types including `function<…>`, `enum<…>`, `struct<…>`
+  and `builtin<…>`, enumerations, structures (attributes, methods, constructors,
+  `this`), lambdas, imports and exports, `APICA::` builtins, the builtin enumerations
+  (`APICA::Key`, `MouseButton`, `GamepadButton`…) and constants (`APICA::PI`,
+  `APICA::WHITE`…), function and method calls, parameters, constants, operators).
 - Editor configuration: `//` and `/* */` comments, bracket matching, auto-closing
-  pairs, auto-indentation, outline (`specs`, functions, entrypoints, globals) and
-  function / comment text objects.
+  pairs, auto-indentation, outline (`specs`, functions, entrypoints, globals,
+  enumerations, structures and their members) and function / class / comment text
+  objects.
 - Everything `apic lsp` provides: diagnostics, hover, completion, signature help,
   go to definition, find references, rename and document symbols.
 

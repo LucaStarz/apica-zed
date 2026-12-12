@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0]
+
+Catches up with the language of `apica-compiler` 0.10.0 (the grammar followed 0.4.0).
+
+### Added
+
+- Grammar: `lambda(params): type { … }` expressions; `enum Name { A, B = value }`;
+  `struct Name { … }` with `public` / `private` attributes and methods and
+  `constructor(…)` (these words stay usable as names elsewhere, like in the compiler);
+  `import "path" as Name` and `import ( [export] "path" as Name, … )`; `export` before
+  a top-level `var`, `const`, `func`, `enum` or `struct`.
+- Grammar: types named by a keyword or a path: `enum<APICA::Key>`, `struct<Point>`,
+  `function<null, int!>`.
+- Highlighting: the new keywords, enumeration and structure names, enumeration members,
+  attributes, methods, constructors, `this`, import aliases, the `builtin<…>` types
+  (`builtin<font>`, `builtin<color>`, `builtin<canvas>`…), the builtin enumerations
+  (`APICA::Key`, `HourFormat`, `MouseButton`, `FileMode`, `GamepadButton`,
+  `GamepadAxis`), `APICA::AppInfo`, and the builtin constants (`APICA::PI`, `TAU`,
+  `DEFAULT_FONT` and the colours).
+- Outline: enumerations, structures with their attributes, methods and constructors,
+  and exported globals. Text objects: methods, constructors and lambdas as functions,
+  structures and enumerations as classes.
+
 ## [0.4.0]
 
 First release. It targets the language server of `apica-compiler` 0.4.0
@@ -36,5 +59,6 @@ First release. It targets the language server of `apica-compiler` 0.4.0
 - `lsp.apica.binary.path` expands `~` and resolves relative paths against the
   worktree; `lsp.apica.binary.arguments` replaces the default `["lsp"]`.
 
-[Unreleased]: https://github.com/LucaStarz/apica-zed/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/LucaStarz/apica-zed/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/LucaStarz/apica-zed/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/LucaStarz/apica-zed/releases/tag/v0.4.0

@@ -93,3 +93,219 @@ entry quit {}
   (entry_declaration
     (identifier)
     (block)))
+
+================================================================================
+Enumeration with values
+================================================================================
+
+export enum Direction {
+    Up,
+    Down = 0x10,
+    Left, Right,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (export_declaration
+    (enum_declaration
+      (identifier)
+      (enum_body
+        (enum_member
+          (identifier))
+        (enum_member
+          (identifier)
+          (integer))
+        (enum_member
+          (identifier))
+        (enum_member
+          (identifier))))))
+
+================================================================================
+Structure with fields, constructor and methods
+================================================================================
+
+struct Point {
+    public var x: int! = 0
+    private const label: string; public var color: builtin<color>! = APICA::WHITE
+    constructor(x: int!) { this.x = x }
+    public func moved(dx: int!): struct<Point>! { return Point(this.x + dx) }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (identifier)
+    (struct_body
+      (field_declaration
+        (visibility)
+        (identifier)
+        (type
+          (type_identifier)
+          (non_null_marker))
+        (integer))
+      (field_declaration
+        (visibility)
+        (identifier)
+        (type
+          (type_identifier)))
+      (field_declaration
+        (visibility)
+        (identifier)
+        (type
+          (type_identifier)
+          (type_arguments
+            (type
+              (type_identifier)))
+          (non_null_marker))
+        (scoped_identifier
+          (identifier)
+          (identifier)))
+      (constructor_declaration
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (type_identifier)
+              (non_null_marker))))
+        (block
+          (expression_statement
+            (assignment_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (identifier)))))
+      (method_declaration
+        (visibility)
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (type_identifier)
+              (non_null_marker))))
+        (type
+          (type_identifier)
+          (type_arguments
+            (type
+              (type_identifier)))
+          (non_null_marker))
+        (block
+          (return_statement
+            (call_expression
+              (identifier)
+              (argument_list
+                (binary_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (identifier))))))))))
+
+================================================================================
+Imports and exports
+================================================================================
+
+import "src/maths.apc" as Maths
+import (
+    "src/a.apc" as A,
+    export "src/b.apc" as B,
+)
+export const LIMIT: int! = Maths::clamp(3)
+export func twice(x: int!): int! { return x * 2 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    (import_entry
+      (string
+        (string_content))
+      (namespace_identifier)))
+  (import_declaration
+    (import_entry
+      (string
+        (string_content))
+      (namespace_identifier))
+    (import_entry
+      (string
+        (string_content))
+      (namespace_identifier)))
+  (export_declaration
+    (variable_declaration
+      (identifier)
+      (type
+        (type_identifier)
+        (non_null_marker))
+      (call_expression
+        (scoped_identifier
+          (identifier)
+          (identifier))
+        (argument_list
+          (integer)))))
+  (export_declaration
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter
+          (identifier)
+          (type
+            (type_identifier)
+            (non_null_marker))))
+      (type
+        (type_identifier)
+        (non_null_marker))
+      (block
+        (return_statement
+          (binary_expression
+            (identifier)
+            (integer)))))))
+
+================================================================================
+Qualified, keyword and builtin types
+================================================================================
+
+var key: enum<APICA::Key> = 3 as enum<APICA::Key>
+var callback: function<null, int!>!
+var canvas: builtin<canvas>!
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (type
+      (type_identifier)
+      (type_arguments
+        (type
+          (scoped_type_identifier
+            (namespace_identifier)
+            (type_identifier)))))
+    (cast_expression
+      (integer)
+      (type
+        (type_identifier)
+        (type_arguments
+          (type
+            (scoped_type_identifier
+              (namespace_identifier)
+              (type_identifier)))))))
+  (variable_declaration
+    (identifier)
+    (type
+      (type_identifier)
+      (type_arguments
+        (type
+          (type_identifier))
+        (type
+          (type_identifier)
+          (non_null_marker)))
+      (non_null_marker)))
+  (variable_declaration
+    (identifier)
+    (type
+      (type_identifier)
+      (type_arguments
+        (type
+          (type_identifier)))
+      (non_null_marker))))

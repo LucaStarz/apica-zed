@@ -58,6 +58,10 @@ module.exports = grammar({
         $.specs_block,
         $.entry_declaration,
         $.function_declaration,
+        $.enum_declaration,
+        $.struct_declaration,
+        $.import_declaration,
+        $.export_declaration,
         $.global_declaration,
         $.variable_declaration,
         $.block,
@@ -109,6 +113,72 @@ module.exports = grammar({
       seq(field('name', $.identifier), '<', field('type', $.type), '>'),
 
     global_declaration: ($) => seq('global', $._statement),
+
+    // `enum Color { Blue, Red = 0x23, Green }`
+    enum_declaration: ($) =>
+      seq('enum', field('name', $.identifier), field('body', $.enum_body)),
+
+    enum_body: ($) => seq('{', commaList($.enum_member), '}'),
+
+    enum_member: ($) =>
+      seq(field('name', $.identifier), optional(seq('=', field('value', $._expression)))),
+
+    // `struct Point { public var x: int! = 0  constructor(x: int!) { … }  private func … }`
+    struct_declaration: ($) =>
+      seq('struct', field('name', $.identifier), field('body', $.struct_body)),
+
+    struct_body: ($) =>
+      seq(
+        '{',
+        repeat(choice($.field_declaration, $.method_declaration, $.constructor_declaration, ';')),
+        '}',
+      ),
+
+    visibility: (_) => choice('public', 'private'),
+
+    field_declaration: ($) =>
+      seq(field('visibility', $.visibility), $._variable_declarator, $._terminator),
+
+    method_declaration: ($) =>
+      seq(
+        field('visibility', $.visibility),
+        'func',
+        field('name', $.identifier),
+        field('parameters', $.parameter_list),
+        optional(seq(':', field('return_type', $.type))),
+        field('body', $.block),
+      ),
+
+    constructor_declaration: ($) =>
+      seq(
+        optional(field('visibility', $.visibility)),
+        'constructor',
+        field('parameters', $.parameter_list),
+        field('body', $.block),
+      ),
+
+    // `import "src/utils.apc" as Utils` or `import ( "a.apc" as A, export "b.apc" as B )`
+    import_declaration: ($) =>
+      seq('import', choice($.import_entry, seq('(', commaList($.import_entry), ')'))),
+
+    import_entry: ($) =>
+      seq(
+        optional('export'),
+        field('path', $.string),
+        'as',
+        field('alias', alias($.identifier, $.namespace_identifier)),
+      ),
+
+    export_declaration: ($) =>
+      seq(
+        'export',
+        choice(
+          $.variable_declaration,
+          $.function_declaration,
+          $.enum_declaration,
+          $.struct_declaration,
+        ),
+      ),
 
     variable_declaration: ($) => seq($._variable_declarator, $._terminator),
 
@@ -193,17 +263,35 @@ module.exports = grammar({
 
     // ─────────────────────────────── Types ────────────────────────────────
 
-    // `int`, `string!`, `list<int!>!`, `dict<string!, any>`…
+    // `int`, `string!`, `list<int!>!`, `dict<string!, any>`, `enum<APICA::Key>`,
+    // `struct<Point>`, `builtin<font>!`, `function<null, int!>`…
     type: ($) =>
       prec.right(
         seq(
-          field('name', alias($.identifier, $.type_identifier)),
+          field(
+            'name',
+            choice(
+              alias($.identifier, $.type_identifier),
+              alias('enum', $.type_identifier),
+              alias('struct', $.type_identifier),
+              alias($.null, $.type_identifier),
+              $.scoped_type_identifier,
+            ),
+          ),
           optional(field('arguments', $.type_arguments)),
           optional(field('non_null', $.non_null_marker)),
         ),
       ),
 
     type_arguments: ($) => seq('<', commaSep($.type), '>'),
+
+    // `APICA::Key` in `enum<APICA::Key>`, `Shapes::Point` in `struct<Shapes::Point>`.
+    scoped_type_identifier: ($) =>
+      seq(
+        field('path', alias($.identifier, $.namespace_identifier)),
+        '::',
+        field('name', alias($.identifier, $.type_identifier)),
+      ),
 
     non_null_marker: (_) => '!',
 
@@ -235,6 +323,7 @@ module.exports = grammar({
         $.assignment_expression,
         $.ternary_expression,
         $.typeof_expression,
+        $.lambda_expression,
       ),
 
     parenthesized_expression: ($) => seq('(', $._expression, ')'),
@@ -347,6 +436,15 @@ module.exports = grammar({
           ':',
           field('alternative', $._expression),
         ),
+      ),
+
+    // `lambda(x: int!): int! { return x * 2 }`
+    lambda_expression: ($) =>
+      seq(
+        'lambda',
+        field('parameters', $.parameter_list),
+        optional(seq(':', field('return_type', $.type))),
+        field('body', $.block),
       ),
 
     typeof_expression: ($) => seq('typeof', '<', field('type', $.type), '>'),

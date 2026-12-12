@@ -22,13 +22,39 @@
 (spec_field
   name: (identifier) @property)
 
+((identifier) @variable.special
+  (#eq? @variable.special "this"))
+
+(enum_member
+  name: (identifier) @constant)
+
+(field_declaration
+  name: (identifier) @property)
+
+(namespace_identifier) @type
+
 ; Types ----------------------------------------------------------------------
 
 (type_identifier) @type
 
 ((type_identifier) @type.builtin
   (#any-of? @type.builtin
-    "any" "int" "uint" "float" "bool" "char" "string" "error" "type" "reference" "list" "dict"))
+    "any" "int" "uint" "float" "bool" "char" "string" "error" "type" "reference" "list" "dict"
+    "function" "enum" "struct" "builtin" "null"))
+
+; The kind in `builtin<font>`, `builtin<color>`, `builtin<canvas>`…
+(type
+  name: (type_identifier) @_builtin
+  arguments: (type_arguments
+    (type
+      name: (type_identifier) @type.builtin))
+  (#eq? @_builtin "builtin"))
+
+(enum_declaration
+  name: (identifier) @type)
+
+(struct_declaration
+  name: (identifier) @type)
 
 (non_null_marker) @operator
 
@@ -36,6 +62,12 @@
 
 (function_declaration
   name: (identifier) @function)
+
+(method_declaration
+  name: (identifier) @function.method)
+
+(constructor_declaration
+  "constructor" @constructor)
 
 (entry_declaration
   name: (identifier) @function.special)
@@ -55,9 +87,24 @@
   function: (identifier) @function.builtin)
   (#eq? @function.builtin "error"))
 
-; `APICA::`
+; `APICA::`, import aliases
 (scoped_identifier
   path: (identifier) @type)
+
+; The builtin enumerations and structure: `APICA::Key.Space`, `APICA::AppInfo`…
+((scoped_identifier
+  path: (identifier) @_package
+  name: (identifier) @type)
+  (#eq? @_package "APICA")
+  (#any-of? @type
+    "Key" "HourFormat" "MouseButton" "FileMode" "GamepadButton" "GamepadAxis" "AppInfo"))
+
+; The builtin constants: `APICA::PI`, `APICA::DEFAULT_FONT`, `APICA::WHITE`…
+((scoped_identifier
+  path: (identifier) @_package
+  name: (identifier) @constant.builtin)
+  (#eq? @_package "APICA")
+  (#match? @constant.builtin "^[A-Z][A-Z0-9_]*$"))
 
 ; Literals -------------------------------------------------------------------
 
@@ -101,10 +148,17 @@
   "specs"
   "entry"
   "func"
+  "lambda"
   "global"
   "var"
   "const"
+  "enum"
+  "struct"
+  "import"
+  "export"
 ] @keyword
+
+(visibility) @keyword
 
 [
   "if"
