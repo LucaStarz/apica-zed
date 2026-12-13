@@ -142,6 +142,10 @@
         "named": true
       },
       {
+        "type": "foreach_statement",
+        "named": true
+      },
+      {
         "type": "function_declaration",
         "named": true
       },
@@ -366,6 +370,10 @@
           },
           {
             "type": ">>",
+            "named": false
+          },
+          {
+            "type": "??",
             "named": false
           },
           {
@@ -846,6 +854,46 @@
     }
   },
   {
+    "type": "foreach_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_statement",
+            "named": true
+          }
+        ]
+      },
+      "collection": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          }
+        ]
+      },
+      "variable": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "formatted_string",
     "named": true,
     "fields": {},
@@ -1293,6 +1341,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "range",
+    "named": true,
+    "fields": {
+      "end": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      },
+      "start": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -2016,6 +2090,10 @@
     "named": false
   },
   {
+    "type": "..",
+    "named": false
+  },
+  {
     "type": "/",
     "named": false
   },
@@ -2081,6 +2159,10 @@
   },
   {
     "type": "?.",
+    "named": false
+  },
+  {
+    "type": "??",
     "named": false
   },
   {
@@ -2185,6 +2267,10 @@
     "named": false
   },
   {
+    "type": "foreach",
+    "named": false
+  },
+  {
     "type": "func",
     "named": false
   },
@@ -2202,6 +2288,10 @@
   },
   {
     "type": "import",
+    "named": false
+  },
+  {
+    "type": "in",
     "named": false
   },
   {

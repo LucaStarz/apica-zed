@@ -13,21 +13,22 @@
  */
 
 const PREC = {
-  member: 15,
-  call: 15,
-  postfix: 14,
-  cast: 13,
-  unary: 12,
-  multiplicative: 11,
-  additive: 10,
-  shift: 9,
-  relational: 8,
-  equality: 7,
-  bitwise_and: 6,
-  bitwise_xor: 5,
-  bitwise_or: 4,
-  logical_and: 3,
-  logical_or: 2,
+  member: 16,
+  call: 16,
+  postfix: 15,
+  cast: 14,
+  unary: 13,
+  multiplicative: 12,
+  additive: 11,
+  shift: 10,
+  relational: 9,
+  equality: 8,
+  bitwise_and: 7,
+  bitwise_xor: 6,
+  bitwise_or: 5,
+  logical_and: 4,
+  logical_or: 3,
+  coalescing: 2,
   assignment: 1,
   ternary: 0,
 };
@@ -69,6 +70,7 @@ module.exports = grammar({
         $.switch_statement,
         $.while_statement,
         $.for_statement,
+        $.foreach_statement,
         $.try_statement,
         $.throw_statement,
         $.return_statement,
@@ -250,6 +252,22 @@ module.exports = grammar({
         field('body', $._statement),
       ),
 
+    foreach_statement: ($) =>
+      seq(
+        'foreach',
+        '(',
+        'const',
+        field('variable', $.identifier),
+        optional(seq(',', field('variable', $.identifier))),
+        'in',
+        field('collection', choice($._expression, $.range)),
+        ')',
+        field('body', $._statement),
+      ),
+
+    // `0..10`, only in `foreach`.
+    range: ($) => seq(field('start', $._expression), '..', field('end', $._expression)),
+
     try_statement: ($) =>
       prec.right(
         seq(
@@ -423,6 +441,14 @@ module.exports = grammar({
         [PREC.logical_or, '||'],
       ];
       return choice(
+        prec.right(
+          PREC.coalescing,
+          seq(
+            field('left', $._expression),
+            field('operator', '??'),
+            field('right', $._expression),
+          ),
+        ),
         ...table.map(([precedence, operator]) =>
           prec.left(
             precedence,

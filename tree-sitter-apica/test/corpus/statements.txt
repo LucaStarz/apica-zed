@@ -222,3 +222,66 @@ entry init {
               (call_expression
                 (identifier)
                 (argument_list)))))))))
+
+================================================================================
+Foreach
+================================================================================
+
+entry init {
+    foreach (const item in [1, 2]) use(item)
+    foreach (const in, value in in) {
+        continue
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (entry_declaration
+    (identifier)
+    (block
+      (foreach_statement
+        (identifier)
+        (list_literal
+          (integer)
+          (integer))
+        (expression_statement
+          (call_expression
+            (identifier)
+            (argument_list
+              (identifier)))))
+      (foreach_statement
+        (identifier)
+        (identifier)
+        (identifier)
+        (block
+          (continue_statement))))))
+
+================================================================================
+Foreach over a range
+================================================================================
+
+foreach (const i in 0..list.length() - 1) run(&list[i])
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (foreach_statement
+    (identifier)
+    (range
+      (integer)
+      (binary_expression
+        (call_expression
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (argument_list))
+        (integer)))
+    (expression_statement
+      (call_expression
+        (identifier)
+        (argument_list
+          (unary_expression
+            (index_expression
+              (identifier)
+              (identifier))))))))

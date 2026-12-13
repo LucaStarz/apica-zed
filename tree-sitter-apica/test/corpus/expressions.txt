@@ -231,3 +231,26 @@ private = constructor + this
       (binary_expression
         (identifier)
         (identifier)))))
+
+================================================================================
+Null coalescing
+================================================================================
+
+name = save?.name ?? fallback || other ?? "x"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (string
+            (string_content)))))))
