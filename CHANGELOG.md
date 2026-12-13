@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0]
+
+Follows the language of `apica-compiler` 0.13.0.
+
+### Added
+
+- Highlighting of Doxygen comments (`/** … */`, `/*! … */`, `///`, `//!` and `///<`): their
+  commands (`@param`, `\return`…), the names of the parameters and the code. They have their own
+  grammar, `tree-sitter-apica-doc`.
+- Enter continues a documentation comment on the next line.
+- Grammar and highlighting: `do … while`, the `static` members of a structure, `APICA::Easing` and
+  `APICA::ParticleConfig`.
+
 ## [0.7.0]
 
 Follows the language of `apica-compiler` 0.12.0.
@@ -78,7 +91,8 @@ First release. It targets the language server of `apica-compiler` 0.4.0
 - `lsp.apica.binary.path` expands `~` and resolves relative paths against the
   worktree; `lsp.apica.binary.arguments` replaces the default `["lsp"]`.
 
-[Unreleased]: https://github.com/LucaStarz/apica-zed/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/LucaStarz/apica-zed/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/LucaStarz/apica-zed/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/LucaStarz/apica-zed/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LucaStarz/apica-zed/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LucaStarz/apica-zed/compare/v0.4.0...v0.5.0

@@ -203,6 +203,48 @@ struct Point {
                   (identifier))))))))))
 
 ================================================================================
+Static members
+================================================================================
+
+struct Enemy {
+    public static const MAX = 3
+    private static func count(): int! { return Enemy.MAX }
+    public var static: int! = 0
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (identifier)
+    (struct_body
+      (field_declaration
+        (visibility)
+        (static)
+        (identifier)
+        (integer))
+      (method_declaration
+        (visibility)
+        (static)
+        (identifier)
+        (parameter_list)
+        (type
+          (type_identifier)
+          (non_null_marker))
+        (block
+          (return_statement
+            (member_expression
+              (identifier)
+              (property_identifier)))))
+      (field_declaration
+        (visibility)
+        (identifier)
+        (type
+          (type_identifier)
+          (non_null_marker))
+        (integer)))))
+
+================================================================================
 Imports and exports
 ================================================================================
 

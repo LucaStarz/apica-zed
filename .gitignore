@@ -5,9 +5,9 @@ extension.wasm
 grammars
 
 # Tree-sitter tooling (src/ is generated but must stay committed)
-tree-sitter-apica/node_modules
-tree-sitter-apica/package-lock.json
-tree-sitter-apica/build
-tree-sitter-apica/*.so
-tree-sitter-apica/*.dylib
-tree-sitter-apica/*.wasm
+tree-sitter-*/node_modules
+tree-sitter-*/package-lock.json
+tree-sitter-*/build
+tree-sitter-*/*.so
+tree-sitter-*/*.dylib
+tree-sitter-*/*.wasm

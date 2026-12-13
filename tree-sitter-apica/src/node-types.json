@@ -122,6 +122,10 @@
         "named": true
       },
       {
+        "type": "do_statement",
+        "named": true
+      },
+      {
         "type": "entry_declaration",
         "named": true
       },
@@ -593,6 +597,32 @@
     }
   },
   {
+    "type": "do_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_statement",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "entry_declaration",
     "named": true,
     "fields": {
@@ -785,6 +815,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "static",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1240,6 +1280,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "static",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2231,6 +2281,10 @@
     "named": false
   },
   {
+    "type": "do",
+    "named": false
+  },
+  {
     "type": "else",
     "named": false
   },
@@ -2334,6 +2388,10 @@
   {
     "type": "specs",
     "named": false
+  },
+  {
+    "type": "static",
+    "named": true
   },
   {
     "type": "string_content",

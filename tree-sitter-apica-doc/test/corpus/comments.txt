@@ -1,0 +1,69 @@
+==================
+Block
+==================
+/**
+ * @brief Short with `code` and **bold**.
+ *
+ * @param[in,out] value The value, @p other.
+ * @param last
+ * @throws MathError \return x
+ */
+---
+
+(document
+  (open_marker)
+  (simple_command
+    (command_name))
+  (code)
+  (parameter_command
+    (command_name)
+    (direction)
+    (parameter_name))
+  (word_command
+    (command_name)
+    (word))
+  (parameter_command
+    (command_name)
+    (parameter_name))
+  (error_command
+    (command_name)
+    (error_name))
+  (simple_command
+    (command_name))
+  (close_marker))
+
+==================
+Lines
+==================
+///< Of me@param.com, \n and @unknown.
+---
+
+(document
+  (open_marker))
+
+==================
+Words
+==================
+//! @retval 0 ok, @ref Point.sum(). @parameter @deprecated
+---
+
+(document
+  (open_marker)
+  (value_command
+    (command_name)
+    (value))
+  (word_command
+    (command_name)
+    (word))
+  (simple_command
+    (command_name)))
+
+==================
+Nothing
+==================
+/** */
+---
+
+(document
+  (open_marker)
+  (close_marker))

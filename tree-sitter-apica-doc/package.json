@@ -1,0 +1,16 @@
+{
+  "name": "tree-sitter-apica-doc",
+  "version": "0.8.0",
+  "description": "Tree-sitter grammar for the documentation comments of Apica",
+  "license": "MIT",
+  "private": true,
+  "main": "grammar.js",
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "parse": "tree-sitter parse"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "0.25.10"
+  }
+}

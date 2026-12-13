@@ -285,3 +285,36 @@ foreach (const i in 0..list.length() - 1) run(&list[i])
             (index_expression
               (identifier)
               (identifier))))))))
+
+================================================================================
+Do while
+================================================================================
+
+do { i++ } while (i < 3)
+do i--
+while (i > 0); run()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (do_statement
+    (block
+      (expression_statement
+        (update_expression
+          (identifier))))
+    (parenthesized_expression
+      (binary_expression
+        (identifier)
+        (integer))))
+  (do_statement
+    (expression_statement
+      (update_expression
+        (identifier)))
+    (parenthesized_expression
+      (binary_expression
+        (identifier)
+        (integer))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (argument_list))))

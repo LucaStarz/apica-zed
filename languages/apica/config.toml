@@ -1,7 +1,8 @@
 name = "Apica"
 grammar = "apica"
 path_suffixes = ["apc"]
-line_comments = ["// "]
+line_comments = ["// ", "/// ", "//! "]
+documentation_comment = { start = "/**", prefix = "* ", end = "*/", tab_size = 1 }
 block_comment = { start = "/*", prefix = "* ", end = "*/", tab_size = 1 }
 tab_size = 4
 autoclose_before = ";:.,=}])"

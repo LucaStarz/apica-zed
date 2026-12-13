@@ -13,6 +13,9 @@ for Apica source files (`.apc`) and connects Zed to the language server shipped 
   `this`), lambdas, imports and exports, `APICA::` builtins, the builtin enumerations
   (`APICA::Key`, `MouseButton`, `GamepadButton`…) and constants (`APICA::PI`,
   `APICA::WHITE`…), function and method calls, parameters, constants, operators).
+- Highlighting of Doxygen comments (`/** … */`, `///`, `///<`…): commands such as `@param`,
+  names of the parameters and code. Enter continues them on the next line, and the language
+  server completes their commands and shows them in the hover.
 - Editor configuration: `//` and `/* */` comments, bracket matching, auto-closing
   pairs, auto-indentation, outline (`specs`, functions, entrypoints, globals,
   enumerations, structures and their members) and function / class / comment text
@@ -75,8 +78,9 @@ Requirements: Rust installed through `rustup` (Zed builds the extension for
 Zed fetches the grammar with git, from the commit given in `extension.toml`. To try
 the extension locally:
 
-1. Commit the repository (the grammar in `tree-sitter-apica/` must be committed).
-2. In `extension.toml`, point `[grammars.apica]` at that commit:
+1. Commit the repository (the grammars in `tree-sitter-apica/` and `tree-sitter-apica-doc/`
+   must be committed).
+2. In `extension.toml`, point `[grammars.apica]` and `[grammars.apica_doc]` at that commit:
 
    ```toml
    [grammars.apica]
@@ -88,7 +92,7 @@ the extension locally:
 3. In Zed, run `zed: install dev extension` and pick this folder.
 
 Before publishing, set `repository` back to the GitHub URL and `rev` to the pushed
-commit that holds the grammar.
+commit that holds the grammars.
 
 ### Grammar
 
@@ -100,6 +104,8 @@ npx tree-sitter test       # runs test/corpus
 npx tree-sitter parse ../path/to/file.apc
 ```
 
+`tree-sitter-apica-doc/`, the grammar of the documentation comments, works the same way.
+
 Commit the regenerated `src/` with the grammar: Zed compiles `src/parser.c` and
 `src/scanner.c` and does not run `tree-sitter generate`.
 
@@ -109,9 +115,11 @@ Commit the regenerated `src/` with the grammar: Zed compiles `src/parser.c` and
 | `extension.toml`                   | Extension manifest: grammar and language server    |
 | `languages/apica/config.toml`      | Comments, brackets and file extension              |
 | `languages/apica/*.scm`            | Highlighting, brackets, indentation, outline, text objects |
+| `languages/apica-doc/`             | Highlighting of the documentation comments         |
 | `tree-sitter-apica/grammar.js`     | Tree-sitter grammar                                |
 | `tree-sitter-apica/src/scanner.c`  | Ends statements on newlines, like the compiler     |
 | `tree-sitter-apica/test/corpus/`   | Grammar tests                                      |
+| `tree-sitter-apica-doc/`           | Tree-sitter grammar of the documentation comments  |
 
 ## License
 

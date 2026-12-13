@@ -1,0 +1,5 @@
+# Documentation comments, injected into the comments of Apica: never chosen by hand.
+name = "ApicaDoc"
+grammar = "apica_doc"
+path_suffixes = []
+hidden = true

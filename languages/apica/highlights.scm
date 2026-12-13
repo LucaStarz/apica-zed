@@ -98,7 +98,7 @@
   (#eq? @_package "APICA")
   (#any-of? @type
     "Key" "HourFormat" "MouseButton" "FileMode" "GamepadButton" "GamepadAxis" "TextAlign"
-    "BlendMode" "AppInfo" "MoveResult"))
+    "BlendMode" "Easing" "AppInfo" "MoveResult" "ParticleConfig"))
 
 ; The builtin constants: `APICA::PI`, `APICA::DEFAULT_FONT`, `APICA::WHITE`…
 ((scoped_identifier
@@ -143,6 +143,13 @@
   (block_comment)
 ] @comment
 
+; `/** … */`, `///`, `///<`…: their commands come from injections.scm
+([
+  (line_comment)
+  (block_comment)
+] @comment.doc
+  (#match? @comment.doc "^(///([^/]|$)|//!|/\\*\\*[^*/]|/\\*!)"))
+
 ; Keywords -------------------------------------------------------------------
 
 [
@@ -160,6 +167,7 @@
 ] @keyword
 
 (visibility) @keyword
+(static) @keyword
 
 [
   "if"
@@ -167,6 +175,7 @@
   "switch"
   "case"
   "default"
+  "do"
   "while"
   "for"
   "foreach"

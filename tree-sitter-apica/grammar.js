@@ -69,6 +69,7 @@ module.exports = grammar({
         $.if_statement,
         $.switch_statement,
         $.while_statement,
+        $.do_statement,
         $.for_statement,
         $.foreach_statement,
         $.try_statement,
@@ -139,12 +140,21 @@ module.exports = grammar({
 
     visibility: (_) => choice('public', 'private'),
 
+    // A member of the structure itself: `Enemy.MAX_LIFE`, `Vector2.zero()`.
+    static: (_) => 'static',
+
     field_declaration: ($) =>
-      seq(field('visibility', $.visibility), $._variable_declarator, $._terminator),
+      seq(
+        field('visibility', $.visibility),
+        optional($.static),
+        $._variable_declarator,
+        $._terminator,
+      ),
 
     method_declaration: ($) =>
       seq(
         field('visibility', $.visibility),
+        optional($.static),
         'func',
         field('name', $.identifier),
         field('parameters', $.parameter_list),
@@ -232,6 +242,15 @@ module.exports = grammar({
         'while',
         field('condition', $.parenthesized_expression),
         field('body', $._statement),
+      ),
+
+    do_statement: ($) =>
+      seq(
+        'do',
+        field('body', $._statement),
+        'while',
+        field('condition', $.parenthesized_expression),
+        $._terminator,
       ),
 
     for_statement: ($) =>

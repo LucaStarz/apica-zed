@@ -35,6 +35,7 @@
 
 (method_declaration
   (visibility) @context
+  (static)? @context
   "func" @context
   name: (identifier) @name
   parameters: (parameter_list
@@ -49,6 +50,7 @@
 
 (field_declaration
   (visibility) @context
+  (static)? @context
   kind: _ @context
   name: (identifier) @name) @item
 
