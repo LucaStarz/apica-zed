@@ -66,6 +66,7 @@ module.exports = grammar({
         $.variable_declaration,
         $.block,
         $.if_statement,
+        $.switch_statement,
         $.while_statement,
         $.for_statement,
         $.try_statement,
@@ -199,6 +200,30 @@ module.exports = grammar({
           optional(seq('else', field('alternative', $._statement))),
         ),
       ),
+
+    // `switch (value) { case a, b: …  default: … }`: a branch ends by itself.
+    switch_statement: ($) =>
+      seq(
+        'switch',
+        field('value', $.parenthesized_expression),
+        field('body', $.switch_body),
+      ),
+
+    switch_body: ($) =>
+      seq('{', repeat(choice($.switch_case, $.switch_default, ';')), '}'),
+
+    switch_case: ($) =>
+      prec.right(
+        seq(
+          'case',
+          commaSep1(field('value', $._expression)),
+          ':',
+          repeat(choice($._statement, ';')),
+        ),
+      ),
+
+    switch_default: ($) =>
+      prec.right(seq('default', ':', repeat(choice($._statement, ';')))),
 
     while_statement: ($) =>
       seq(

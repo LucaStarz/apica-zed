@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0]
+
+Follows the language of `apica-compiler` 0.11.0.
+
+### Added
+
+- Highlighting: the builtin enumerations `APICA::TextAlign` and `APICA::BlendMode`, and
+  the builtin structure `APICA::MoveResult`.
+- Grammar and highlighting: `switch`, `case` and `default`.
+
 ## [0.5.0]
 
 Catches up with the language of `apica-compiler` 0.10.0 (the grammar followed 0.4.0).
@@ -59,6 +69,7 @@ First release. It targets the language server of `apica-compiler` 0.4.0
 - `lsp.apica.binary.path` expands `~` and resolves relative paths against the
   worktree; `lsp.apica.binary.arguments` replaces the default `["lsp"]`.
 
-[Unreleased]: https://github.com/LucaStarz/apica-zed/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/LucaStarz/apica-zed/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/LucaStarz/apica-zed/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LucaStarz/apica-zed/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/LucaStarz/apica-zed/releases/tag/v0.4.0

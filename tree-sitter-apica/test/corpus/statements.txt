@@ -166,3 +166,59 @@ entry init {
           (block))
         (finally_clause
           (block))))))
+
+================================================================================
+Switch, case and default
+================================================================================
+
+entry init {
+    switch (value) {
+        case 1, 2:
+            first()
+            second()
+        case Color.Red: third(); case null: {}
+        case 3:
+        default:
+            fourth()
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (entry_declaration
+    (identifier)
+    (block
+      (switch_statement
+        (parenthesized_expression
+          (identifier))
+        (switch_body
+          (switch_case
+            (integer)
+            (integer)
+            (expression_statement
+              (call_expression
+                (identifier)
+                (argument_list)))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (argument_list))))
+          (switch_case
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (argument_list))))
+          (switch_case
+            (null)
+            (block))
+          (switch_case
+            (integer))
+          (switch_default
+            (expression_statement
+              (call_expression
+                (identifier)
+                (argument_list)))))))))

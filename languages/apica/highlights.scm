@@ -91,13 +91,14 @@
 (scoped_identifier
   path: (identifier) @type)
 
-; The builtin enumerations and structure: `APICA::Key.Space`, `APICA::AppInfo`…
+; The builtin enumerations and structures: `APICA::Key.Space`, `APICA::AppInfo`…
 ((scoped_identifier
   path: (identifier) @_package
   name: (identifier) @type)
   (#eq? @_package "APICA")
   (#any-of? @type
-    "Key" "HourFormat" "MouseButton" "FileMode" "GamepadButton" "GamepadAxis" "AppInfo"))
+    "Key" "HourFormat" "MouseButton" "FileMode" "GamepadButton" "GamepadAxis" "TextAlign"
+    "BlendMode" "AppInfo" "MoveResult"))
 
 ; The builtin constants: `APICA::PI`, `APICA::DEFAULT_FONT`, `APICA::WHITE`…
 ((scoped_identifier
@@ -163,6 +164,9 @@
 [
   "if"
   "else"
+  "switch"
+  "case"
+  "default"
   "while"
   "for"
   "return"
